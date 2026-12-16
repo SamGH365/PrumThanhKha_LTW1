@@ -23,12 +23,14 @@ require_once __DIR__ . "/includes/header.php";
 ?>
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chi tiết sinh viên</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body class="d-flex flex-column min-vh-100">
     <main class="container my-5 flex-grow-1">
         <section class="mb-5">
@@ -68,4 +70,5 @@ require_once __DIR__ . "/includes/header.php";
     require_once __DIR__ . "/includes/footer.php";
     ?>
 </body>
+
 </html>
