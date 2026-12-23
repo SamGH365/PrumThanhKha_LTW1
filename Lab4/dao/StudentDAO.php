@@ -94,4 +94,20 @@ class StudentDAO
 
         return $ok;
     }
+    public function delete(int $id): bool
+    {
+        $sql = "DELETE FROM students WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param("i", $id);
+        $ok = $stmt->execute();
+        $affected = $stmt->affected_rows;
+        $stmt->close();
+
+        return $ok && $affected > 0;
+    }
 }

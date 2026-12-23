@@ -41,7 +41,9 @@ require_once __DIR__ . "/includes/header.php";
                             <a href="student_edit.php?id=<?= (int)$student->id ?>" class="btn btn-warning btn-sm">
                                 Sửa
                             </a>
-                            <a href="# " class="btn btn-danger btn-sm">
+                            <a href="student_delete.php?id=<?= (int)$student->id ?>"
+                                class="btn btn-danger btn-sm"
+                                onclick="return deleteStudent(<?= (int)$student->id ?>);">
                                 Xóa
                             </a>
                         </td>
