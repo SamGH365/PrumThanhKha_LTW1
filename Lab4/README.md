@@ -24,3 +24,17 @@
 ### 6. Mục đích của Export và Import cơ sở dữ liệu
 - **Export**: Xuất cấu trúc bảng và dữ liệu ra file (thường là `.sql`) để sao lưu, chia sẻ hoặc nộp bài.
 - **Import**: Nạp lại file `.sql` vào MySQL để khôi phục dữ liệu hoặc dựng môi trường giống nhau trên máy khác.
+## Nhận xét sự giống và khác nhau khi dùng PDO với MySQL và SQLite
+
+### 1. Điểm giống nhau
+- **Cú pháp khởi tạo và xử lý lỗi:** Đều khởi tạo thông qua đối tượng `new PDO(...)`, dùng chung cách thiết lập chế độ ngoại lệ (`PDO::ATTR_ERRMODE`, `PDO::ERRMODE_EXCEPTION`) và khối `try...catch...finally`.
+- **Phương thức truy vấn dữ liệu:** Các phương thức thực thi và lấy dữ liệu như `query()`, `prepare()`, `execute()`, `fetch()`, `fetchAll(PDO::FETCH_ASSOC)` hoàn toàn giống nhau.
+- **Đóng kết nối:** Đều giải phóng tài nguyên bằng cách gán `$stmt = null; $conn = null;`.
+
+### 2. Điểm khác nhau
+
+| Tiêu chí | MySQL | SQLite |
+| :--- | :--- | :--- |
+| **Chuỗi kết nối (DSN)** | `mysql:host=...;port=...;dbname=...;charset=utf8mb4` | `sqlite:đường_dẫn_tới_file.sqlite` |
+| **Thông tin xác thực** | Bắt buộc truyền `$username` và `$password` khi khởi tạo `PDO` | Không cần `$username` và `$password` |
+| **Kiến trúc lưu trữ** | Chạy theo mô hình Client - Server (cần dịch vụ MySQL Server) | Lưu trữ trực tiếp trong một file duy nhất trên ổ đĩa |
